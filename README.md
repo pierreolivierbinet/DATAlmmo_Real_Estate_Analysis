@@ -1,30 +1,32 @@
-# 🏠 DATAlmmo : Analyse Stratégique du Marché Immobilier (Laplace Immo)
+# DATAImmo : analyse du marché immobilier (projet de groupe)
 
-Ce projet a été réalisé en groupe dans le cadre de mon **Master 1 Data Analytics**. L'objectif était d'accompagner la transformation digitale du réseau national **Laplace Immo** en exploitant les données foncières (DVF) et les recensements de population de l'INSEE.
+Projet de groupe réalisé en Master Data Analytics (Université de Toulon), sous forme de mise en situation : le réseau d'agences Laplace Immo veut exploiter des données publiques pour mieux comprendre le marché immobilier français. Le cahier des charges complet est dans `sujet.pdf`.
 
-## 🎯 Contexte et Enjeux
-Le projet **DATAImmo** visait à fournir aux agences régionales des outils décisionnels pour mieux comprendre les dynamiques du marché immobilier français. En tant que Data Analyst, j'ai pris en charge la phase de **Visualisation et d'Analyse Décisionnelle** afin de traduire une base de données technique en insights stratégiques pour la direction générale.
+Projet de groupe : j'ai réalisé le rapport Power BI.
 
-## 📊 Ma Contribution : Dashboard Power BI
-![Aperçu du Dashboard](./images/vue_d_ensemble.png)
+Données fournies par le sujet : Demandes de valeurs foncières (DVF), recensements de population de l'INSEE et référentiel géographique de data.gouv.
 
-Pour répondre aux besoins métiers, j'ai structuré le rapport Power BI autour des quatre types d'analyses fondamentales :
+## Contenu du dépôt
 
-* **Analyse Descriptive** : Visualisation des volumes de ventes et des prix moyens au m² par région et département.
-* **Analyse Diagnostique** : Identification des corrélations entre les caractéristiques des biens et les prix de vente.
-* **Analyse Prédictive** : Exploration de pistes pour la modélisation des tendances futures des prix immobiliers.
-* **Analyse Prescriptive** : Formulation de recommandations pour orienter les agences locales dans l'accompagnement de leurs clients.
+- `DATAimmo_dashboard.pbit` : modèle du rapport Power BI (sans les données). Il contient 5 tables (Bien, Ventes, Commune, Département, Région), chargées depuis un fichier Excel, et 4 mesures : nombre de ventes, chiffre d'affaires total, prix moyen au m² pondéré, prix au m² France entière.
+- `images/` : captures des 4 pages du rapport.
+- `sujet.pdf` : cahier des charges.
 
-## 🛠️ Stack Technique
-Bien que ce projet soit le fruit d'un travail d'équipe (conception de la base de données, normalisation 3NF), ma mission s'est concentrée sur :
-- **Business Intelligence** : Modélisation de données et création de rapports interactifs sous **Power BI** (DAX, Storytelling).
-- **Extraction & Analyse** : Requêtage SQL pour préparer les indicateurs clés.
-- **Innovation** : Prototypage de pipelines d'automatisation avec **KNIME** et développement d'une interface de simulation sous **Streamlit**.
+## Pages du rapport
 
-## 📂 Structure du dépôt
-* 📊 **[Rapport Power BI](./DATAimmo_dashboard.pbit)** : Le fichier source de mes analyses.
-* 📄 **[Sujet du Projet](./sujet.pdf)** : Le cahier des charges complet détaillant les livrables.
-* 🖼️ **[Galerie de captures](./images)** : Accès direct aux visuels des dashboards pour une consultation rapide.
+![Vue d'ensemble](images/vue_d_ensemble.png)
 
----
-*Projet collectif réalisé avec rigueur dans le cadre de mon Master 1 à l'Université de Toulon.*
+- **Vue d'ensemble** : prix moyen au m² pondéré (4 028 €), chiffre d'affaires total (7,81 Md€), nombre de ventes par mois (janvier à juin), répartition par type de bien (appartements : 92,5 % du chiffre d'affaires), carte par région.
+- **Facteurs et corrélations** : 10 départements les plus chers, prix au m² selon le nombre de pièces, nuage de points population / prix au m².
+- **Tendances** : prix au m² par mois, arbre de décomposition (pièces, région, type de bien), classement des régions par mois, distribution des ventes par surface.
+- **Stratégie et recommandations** : tableau par région (population, prix au m², nombre de ventes ; 29 003 ventes au total), position par rapport à la moyenne nationale, fiche par commune, filtres par mois et par région.
+
+## Limites
+
+- Certaines valeurs n'ont pas été investiguées : par exemple un prix moyen au m² de 1 347 € en Île-de-France, inférieur à la moyenne nationale, et la Lozère en tête des départements les plus chers. Elles peuvent venir de la préparation des données ou de la mesure pondérée.
+- Le dépôt ne contient que le rapport Power BI : les autres livrables demandés par le sujet (dictionnaire des données, schéma relationnel, requêtes SQL, pipeline KNIME, application Streamlit) n'y figurent pas.
+
+## Auteur
+
+Pierre-Olivier Binet, Master Data Analytics (Ingémédia, Université de Toulon).
+[LinkedIn](https://www.linkedin.com/in/pierre-olivier-binet/) · [Portfolio](https://portfolio-pierreolivier-binet.netlify.app)
